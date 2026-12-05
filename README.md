@@ -27,9 +27,9 @@ A smart personal expense tracker for Android: record your spending, set a budget
 
 ### Budgets
 
-- One row per category with its spending, its monthly limit and a progress bar.
+- One envelope card per category with how much of its monthly limit is left, the percentage used and a progress bar.
 - The bar is green below 80%, orange from 80% to 100%, and red above 100%.
-- Tap a row to set, change or remove the limit.
+- Tap a card to set, change or remove the limit.
 
 ### Recurring
 
@@ -40,7 +40,7 @@ A smart personal expense tracker for Android: record your spending, set a budget
 
 ### Insights
 
-- A pie chart of this month's daily spending, with a legend of names, amounts and percentages.
+- A donut chart of this month's daily spending, with each slice's percentage and a legend of names, amounts and percentages.
 - Suggestion cards from eight simple rules written in Dart: top category, over budget, near budget, projected overspend, rising category, subscription cost, fixed cost share and no budgets. No AI or internet is used.
 
 ### Animations
@@ -69,7 +69,7 @@ There is no backend server or API: everything runs on the phone.
 
 ### Requirements
 
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.47 or newer (it includes Dart 3.13).
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.47.6 or newer (it includes Dart 3.13.5, the oldest Dart version this project accepts). If `flutter --version` shows an older version, run `flutter upgrade`.
 - [Android Studio](https://developer.android.com/studio) with the Android SDK. Accept the Android licenses with `flutter doctor --android-licenses`.
 - An Android emulator (Android Studio: **Virtual Device Manager**) or an Android phone with **USB debugging** turned on.
 
@@ -77,12 +77,20 @@ Run `flutter doctor` to check that Flutter and the Android toolchain are ready.
 
 ### Run the app
 
-1. Download the code and open its folder:
+1. Get the code and open its folder, in one of two ways:
 
-   ```bash
-   git clone https://github.com/phupaqazzaq/Mobile-App_Final-project.git
-   cd Mobile-App_Final-project
-   ```
+   - From the submitted zip: unzip `NoPoverty-source-code.zip`, then open the `nopoverty` folder it contains:
+
+     ```bash
+     cd nopoverty
+     ```
+
+   - From GitHub:
+
+     ```bash
+     git clone https://github.com/phupaqazzaq/Mobile-App_Final-project.git
+     cd Mobile-App_Final-project
+     ```
 
 2. Get the packages:
 
@@ -135,20 +143,26 @@ lib/
 ├── database/database_helper.dart  # Singleton SQLite helper
 ├── services/insight_service.dart  # The suggestion rules, in plain Dart
 ├── utils/
+│   ├── app_style.dart             # Colors, corner sizes and the app theme
 │   ├── categories.dart            # Category names, icons, colors and tips
 │   ├── formatters.dart            # Baht and date formats, amount checks
 │   └── motion.dart                # Shared animation timings, Remove animations check
 ├── screens/
-│   ├── main_shell.dart            # NavigationBar with the four tabs
+│   ├── main_shell.dart            # The four tabs and the navigation bar
 │   ├── home_screen.dart           # Summary, top suggestion, filters, expenses
 │   ├── expense_form_screen.dart   # Add / edit expense
-│   ├── budgets_screen.dart        # Category limits with progress bars
+│   ├── budgets_screen.dart        # Category limits as envelope cards
 │   ├── recurring_screen.dart      # Fixed costs and subscriptions
 │   ├── recurring_form_screen.dart # Add / edit recurring payment
-│   └── insights_screen.dart       # Pie chart and suggestion cards
+│   └── insights_screen.dart       # Donut chart and suggestion cards
 └── widgets/
+    ├── pill_nav_bar.dart          # The floating navigation bar
     ├── summary_card.dart          # Monthly summary card
     ├── rolling_amount.dart        # An amount that counts to its new value
+    ├── money_text.dart            # An amount with smaller decimals
+    ├── amount_field.dart          # The amount field of the forms
+    ├── form_app_bar.dart          # The top bar of the forms
+    ├── category_icon.dart         # A category's icon on a colored square
     ├── expense_tile.dart          # One expense in the list
     ├── budget_tile.dart           # One category's budget, with the animated bar
     ├── recurring_tile.dart        # One fixed cost or subscription
