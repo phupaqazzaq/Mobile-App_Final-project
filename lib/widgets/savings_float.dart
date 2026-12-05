@@ -56,8 +56,7 @@ class _SavingsFloatState extends State<SavingsFloat>
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    // Savings label: one AnimationController moves the label and the coins up
-    // with Transform.translate and fades them out with Opacity.
+    // Move the label and coins up while fading them out.
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, label) {

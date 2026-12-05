@@ -14,8 +14,6 @@ class AppStyle {
   static const Color ink = Color(0xFF17181C);
 
   /// Grey for secondary text, such as dates and the decimals of an amount.
-  /// It keeps at least 4.5:1 contrast on white, on [canvas] and on the light
-  /// category tints.
   static const Color muted = Color(0xFF575B62);
 
   /// Orange that is dark enough for text (Colors.orange text would be too

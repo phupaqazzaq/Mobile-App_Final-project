@@ -182,10 +182,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            // Pie slices sweep in: PieChart's own implicit animation. Whenever
-            // its data changes (from zero to the real values, or a slice
-            // tapped), it animates from the old slices to the new ones in
-            // 800 ms.
+            // PieChart animates by itself when its data changes.
             PieChart(
               duration: Motion.duration(context, Motion.pieSweep),
               curve: Motion.curve,
@@ -340,10 +337,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
     );
   }
 
-  /// Suggestion cards slide up: each card fades in and slides up 16 px in
-  /// 400 ms, starting 100 ms after the card above it (TweenAnimationBuilder,
-  /// with an Interval curve for the delay). The cards sit in one Column so
-  /// they all start when the tab opens, not when they are scrolled to.
+  /// The suggestion cards. Each one fades in a little after the one above.
   Widget _buildCards() {
     return Column(
       children: [

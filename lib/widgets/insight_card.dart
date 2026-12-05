@@ -22,7 +22,6 @@ class InsightCard extends StatelessWidget {
   };
 
   /// The darker color of the icon and the title, in the same three colors.
-  /// They are dark enough to keep 4.5:1 contrast on the tint.
   Color get _accent => switch (insight.severity) {
     InsightSeverity.info => Colors.blue.shade800,
     InsightSeverity.warning => AppStyle.darkOrange,

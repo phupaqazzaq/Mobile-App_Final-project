@@ -107,11 +107,8 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadData();
   }
 
-  /// + button opens into the form: a circular reveal. PageRouteBuilder lets
-  /// us write our own transition, and ClipPath shows only the part of the
-  /// form inside a circle around the + button. The circle's radius grows from
-  /// 0 to the screen's diagonal in 450 ms (see _CircleRevealClipper), and
-  /// shrinks back into the button when the form closes.
+  /// Opens the form with a circle that grows out of the + button
+  /// (see _CircleRevealClipper).
   PageRouteBuilder<int> _revealRoute(Widget page) {
     final center = _fabCenter();
     final duration = Motion.duration(context, Motion.reveal);
@@ -226,10 +223,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// New expense slides in: the row that was just added fades in while it
-  /// slides down into its place, 300 ms. TweenAnimationBuilder runs a value
-  /// from 0 to 1 once; when it ends, the id is forgotten, so the row doesn't
-  /// slide in again later.
+  /// Fades and slides in the expense that was just added. It runs once, then
+  /// the id is cleared.
   Widget _slideIn(Widget tile) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
@@ -277,11 +272,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// Suggestion banner: the top suggestion fades and slides up into place
-  /// when the tab loads, 400 ms. AnimatedSwitcher does this whenever its
-  /// child changes: from nothing to a card, or from one suggestion to
-  /// another. AnimatedSize around it lets the chips below glide to their new
-  /// place instead of jumping.
+  /// The top suggestion card. It fades in when it appears or changes.
   Widget _buildBanner() {
     final topInsight = _topInsight;
     final duration = Motion.duration(context, Motion.banner);

@@ -1,8 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// The timings and curve shared by every animation in the app, so they all
-/// feel the same. Each animation lasts between 250 and 800 ms, except the
-/// savings label on the Recurring tab, which the design gives 900 ms.
+/// Animation timings shared by the whole app.
 class Motion {
   // Only static members: the class is never created.
   Motion._();

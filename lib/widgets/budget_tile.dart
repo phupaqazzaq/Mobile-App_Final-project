@@ -10,7 +10,7 @@ import 'category_icon.dart';
 
 /// Green below 80% of the limit, orange from 80% to 100%, red above 100%.
 /// The bright colors are for the bar; with [forText] it returns darker ones
-/// that keep 4.5:1 contrast when used for text.
+/// that are easier to read as text.
 Color _statusColor(double used, {bool forText = false}) {
   if (used > 1) return forText ? Colors.red.shade900 : Colors.red;
   if (used >= 0.8) return forText ? AppStyle.darkOrange : Colors.orange;
@@ -145,9 +145,7 @@ class _EnvelopeState extends State<_Envelope>
     // What is left can't go below ฿0; going over shows "Over by" instead.
     final left = math.max(0.0, widget.limit - widget.spent);
 
-    // Over-budget nudge: once the envelope has filled, AnimatedBuilder moves
-    // it sideways with Transform.translate while _shake runs: up to 4 px each
-    // way, two quick swings, 300 ms, then still. It never repeats.
+    // Shake the envelope once if it is over budget.
     return AnimatedBuilder(
       animation: _shake,
       builder: (context, child) {
@@ -159,12 +157,8 @@ class _EnvelopeState extends State<_Envelope>
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: widget.onTap,
-          // Envelopes fill one by one: TweenAnimationBuilder runs from 0 to
-          // how much is used in 600 ms, each envelope 80 ms after the one
-          // before. Every frame the soft fill rises with the value, and the
-          // bar and the percentage follow it. Their color is worked out from
-          // the moving value, so they turn orange at 80% and red past 100%
-          // while the envelope fills.
+          // Fill the envelope from 0 to how much is used. The color changes
+          // as it fills.
           child: TweenAnimationBuilder<double>(
             tween: Tween(begin: 0, end: used),
             duration: Motion.duration(

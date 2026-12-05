@@ -87,10 +87,7 @@ class PillNavBar extends StatelessWidget {
         onTap: () => onSelected(index),
         customBorder: const StadiumBorder(),
         child: ExcludeSemantics(
-          // Switching tabs: TweenAnimationBuilder runs t from 0 to 1 on the
-          // tab that was tapped, and from 1 to 0 on the old one, in 300 ms.
-          // As t grows the pill turns white, the icon turns dark and the name
-          // slides open. The first build shows the selected tab at once.
+          // Animate the pill when the selected tab changes.
           child: TweenAnimationBuilder<double>(
             tween: Tween(end: selected ? 1 : 0),
             duration: Motion.duration(context, Motion.tabSwitch),

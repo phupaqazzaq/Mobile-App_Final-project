@@ -71,10 +71,7 @@ class SummaryCard extends StatelessWidget {
                 ),
               ],
             ),
-            // Total rolls up: after every add, edit or delete the total
-            // counts from its old value to the new one
-            // (TweenAnimationBuilder inside RollingAmount). The baht are big
-            // and bold, the decimals smaller and grey.
+            // The total counts up or down to the new amount.
             RollingAmount(
               amount: dailySpending + recurringCost,
               style: const TextStyle(

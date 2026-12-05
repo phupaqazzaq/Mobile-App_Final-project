@@ -192,10 +192,8 @@ class _RecurringScreenState extends State<RecurringScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              // Totals roll: when an item is added, edited, deleted or
-              // switched on or off, the total counts to its new value
-              // (RollingAmount, the same TweenAnimationBuilder as the Home
-              // total). FittedBox shrinks a very large amount to fit the tile.
+              // The total counts to its new value. FittedBox shrinks a very
+              // large amount to fit the tile.
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
